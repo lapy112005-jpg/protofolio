@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hazem Mohamed — Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0f0a;
+    --bg2: #131710;
+    --bg3: #1a1f16;
+    --surface: #1f261a;
+    --surface2: #252d1f;
+    --accent: #7ec845;
+    --accent2: #a8e063;
+    --accent-dim: rgba(126,200,69,0.12);
+    --text: #e8edd5;
+    --text2: #9aab82;
+    --text3: #5e6e4e;
+    --border: rgba(126,200,69,0.15);
+    --border2: rgba(126,200,69,0.08);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Outfit',sans-serif;
+    font-weight:400;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.2rem 4rem;
+    background:rgba(12,15,10,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border2);
+  }
+  .nav-logo{
+    font-family:'DM Serif Display',serif;
+    font-size:1.3rem;color:var(--accent);letter-spacing:0.02em;
+  }
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{
+    color:var(--text2);text-decoration:none;
+    font-size:0.85rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--accent)}
+
+  /* HERO */
+  #home{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding:8rem 4rem 4rem;
+    position:relative;overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(126,200,69,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(126,200,69,0.04) 0%, transparent 60%);
+  }
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(var(--border2) 1px,transparent 1px),
+                     linear-gradient(90deg,var(--border2) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 80%);
+  }
+  .hero-content{position:relative;max-width:700px}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--accent);border:1px solid var(--border);
+    padding:0.4rem 1rem;border-radius:999px;margin-bottom:2rem;
+  }
+  .hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  h1.hero-name{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(3rem,7vw,5.5rem);
+    line-height:1.05;
+    color:var(--text);
+    margin-bottom:0.5rem;
+  }
+  h1.hero-name em{color:var(--accent);font-style:normal}
+  .hero-title{
+    font-family:'DM Mono',monospace;
+    font-size:1rem;color:var(--text2);
+    margin-bottom:1.5rem;letter-spacing:0.05em;
+  }
+  .hero-tagline{
+    font-size:1.2rem;font-weight:300;
+    color:var(--text);line-height:1.6;
+    max-width:560px;margin-bottom:2.5rem;
+  }
+  .hero-tagline strong{color:var(--accent);font-weight:500}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{
+    display:inline-block;padding:0.85rem 2rem;
+    background:var(--accent);color:#0c0f0a;
+    font-weight:600;font-size:0.9rem;letter-spacing:0.04em;
+    text-decoration:none;border-radius:6px;
+    transition:background 0.2s,transform 0.15s;
+  }
+  .btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+  .btn-outline{
+    display:inline-block;padding:0.85rem 2rem;
+    border:1px solid var(--border);color:var(--accent);
+    font-weight:500;font-size:0.9rem;letter-spacing:0.04em;
+    text-decoration:none;border-radius:6px;
+    transition:all 0.2s;
+  }
+  .btn-outline:hover{background:var(--accent-dim);border-color:var(--accent)}
+  .hero-stat-row{
+    display:flex;gap:3rem;margin-top:4rem;
+    padding-top:2rem;border-top:1px solid var(--border2);
+  }
+  .hero-stat span{display:block}
+  .hero-stat .num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--accent)}
+  .hero-stat .label{font-size:0.8rem;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase}
+
+  /* SECTIONS */
+  section{padding:6rem 4rem}
+  .section-header{margin-bottom:3.5rem}
+  .section-tag{
+    font-family:'DM Mono',monospace;
+    font-size:0.78rem;color:var(--accent);
+    letter-spacing:0.12em;text-transform:uppercase;
+    margin-bottom:0.75rem;display:block;
+  }
+  h2.section-title{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(2rem,4vw,3rem);
+    color:var(--text);line-height:1.1;
+  }
+
+  /* ABOUT */
+  #about{background:var(--bg2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .about-text p{color:var(--text2);margin-bottom:1rem;font-size:1.05rem;line-height:1.8}
+  .about-text p strong{color:var(--accent);font-weight:500}
+  .about-badges{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+  .badge{
+    padding:0.3rem 0.9rem;border-radius:999px;
+    font-size:0.78rem;font-weight:500;letter-spacing:0.05em;
+    border:1px solid var(--border);color:var(--text2);
+  }
+  .about-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:12px;padding:2rem;
+  }
+  .about-card-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:0.8rem 0;border-bottom:1px solid var(--border2);font-size:0.9rem;
+  }
+  .about-card-row:last-child{border-bottom:none}
+  .about-card-row .key{color:var(--text3)}
+  .about-card-row .val{color:var(--text);font-weight:500}
+
+  /* SKILLS */
+  #skills{background:var(--bg)}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+  .skill-card{
+    background:var(--surface);border:1px solid var(--border2);
+    border-radius:10px;padding:1.5rem;
+    transition:border-color 0.2s,transform 0.2s;
+  }
+  .skill-card:hover{border-color:var(--border);transform:translateY(-3px)}
+  .skill-card-icon{font-size:1.5rem;margin-bottom:1rem}
+  .skill-card h3{font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+  .skill-tag{
+    padding:0.25rem 0.7rem;border-radius:4px;
+    font-size:0.78rem;font-family:'DM Mono',monospace;
+    background:var(--accent-dim);color:var(--accent2);
+    border:1px solid rgba(126,200,69,0.2);
+  }
+
+  /* PROJECTS */
+  #projects{background:var(--bg2)}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem}
+  .project-card{
+    background:var(--surface);border:1px solid var(--border2);
+    border-radius:12px;padding:2rem;
+    display:flex;flex-direction:column;
+    transition:border-color 0.25s,transform 0.25s;
+    position:relative;overflow:hidden;
+  }
+  .project-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--accent),transparent);
+    opacity:0;transition:opacity 0.25s;
+  }
+  .project-card:hover{border-color:var(--border);transform:translateY(-4px)}
+  .project-card:hover::before{opacity:1}
+  .project-num{
+    font-family:'DM Mono',monospace;font-size:0.72rem;
+    color:var(--text3);margin-bottom:0.5rem;
+  }
+  .project-card h3{
+    font-family:'DM Serif Display',serif;font-size:1.35rem;
+    color:var(--text);margin-bottom:0.75rem;
+  }
+  .project-card p{color:var(--text2);font-size:0.95rem;line-height:1.7;margin-bottom:1.25rem;flex:1}
+  .project-role{
+    display:inline-block;
+    font-size:0.75rem;font-weight:500;letter-spacing:0.06em;
+    padding:0.2rem 0.7rem;border-radius:4px;
+    background:rgba(126,200,69,0.1);color:var(--accent);
+    border:1px solid var(--border);margin-bottom:1rem;
+  }
+  .project-features{list-style:none;margin-bottom:1.5rem}
+  .project-features li{
+    font-size:0.85rem;color:var(--text2);
+    padding:0.3rem 0;padding-left:1.2rem;position:relative;
+  }
+  .project-features li::before{
+    content:'→';position:absolute;left:0;color:var(--accent);font-size:0.75rem;
+  }
+  .project-tech{display:flex;flex-wrap:wrap;gap:0.4rem}
+  .tech-pill{
+    padding:0.2rem 0.6rem;border-radius:4px;
+    font-size:0.72rem;font-family:'DM Mono',monospace;
+    background:var(--bg);color:var(--text3);
+    border:1px solid var(--border2);
+  }
+
+  /* EXPERIENCE */
+  #experience{background:var(--bg)}
+  .exp-item{
+    display:grid;grid-template-columns:200px 1fr;gap:2rem;
+    padding:2.5rem 0;border-bottom:1px solid var(--border2);
+  }
+  .exp-item:last-child{border-bottom:none}
+  .exp-meta .exp-date{
+    font-family:'DM Mono',monospace;font-size:0.78rem;
+    color:var(--accent);margin-bottom:0.4rem;
+  }
+  .exp-meta .exp-company{font-size:0.85rem;color:var(--text3)}
+  .exp-body h3{font-size:1.2rem;font-weight:600;color:var(--text);margin-bottom:0.25rem}
+  .exp-body .exp-type{
+    font-size:0.78rem;color:var(--text3);
+    font-family:'DM Mono',monospace;margin-bottom:1rem;
+  }
+  .exp-body ul{list-style:none}
+  .exp-body li{
+    color:var(--text2);font-size:0.95rem;padding:0.35rem 0;
+    padding-left:1.2rem;position:relative;
+  }
+  .exp-body li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:0.7rem;top:0.5rem}
+  .edu-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;padding:1.75rem 2rem;
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:1rem;margin-top:3rem;
+  }
+  .edu-card h3{font-size:1.1rem;font-weight:600;color:var(--text)}
+  .edu-card p{font-size:0.88rem;color:var(--text2);margin-top:0.25rem}
+  .edu-tag{
+    padding:0.4rem 1rem;border-radius:999px;
+    font-size:0.78rem;font-weight:500;
+    background:var(--accent-dim);color:var(--accent);
+    border:1px solid var(--border);
+  }
+
+  /* CONTACT */
+  #contact{
+    background:var(--bg2);
+    text-align:center;
+  }
+  .contact-inner{max-width:600px;margin:0 auto}
+  .contact-inner p{color:var(--text2);font-size:1.05rem;margin-bottom:2.5rem;line-height:1.8}
+  .contact-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:3rem}
+  .contact-link{
+    display:flex;align-items:center;gap:0.5rem;
+    padding:0.8rem 1.5rem;border-radius:8px;
+    border:1px solid var(--border);color:var(--text2);
+    text-decoration:none;font-size:0.88rem;font-weight:500;
+    transition:all 0.2s;
+  }
+  .contact-link:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+  .contact-link .icon{font-size:1rem}
+
+  /* FOOTER */
+  footer{
+    background:var(--bg);text-align:center;
+    padding:2rem 4rem;border-top:1px solid var(--border2);
+    font-size:0.8rem;color:var(--text3);
+    font-family:'DM Mono',monospace;
+  }
+
+  /* ANIMATIONS */
+  .fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    section,#home{padding:5rem 1.5rem}
+    .about-grid{grid-template-columns:1fr}
+    .exp-item{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Hazem.dev</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span></span>
+      Available for opportunities
+    </div>
+    <h1 class="hero-name">Hazem<br><em>Mohamed</em></h1>
+    <p class="hero-title">$ Backend Developer · Node.js · APIs · Cairo, EG</p>
+    <p class="hero-tagline">
+      I <strong>architect the unseen</strong> — building secure, scalable backends that power seamless user experiences. From API design to database optimization, I turn complex logic into clean, reliable systems.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <span class="num">2+</span>
+        <span class="label">Years coding</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">5+</span>
+        <span class="label">Projects built</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">10+</span>
+        <span class="label">Technologies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-tag">// 01 · About</span>
+    <h2 class="section-title">Who I Am</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>I'm a <strong>3rd-year Computer Science student</strong> at Modern Academy, Cairo — and a self-driven backend developer with a deep passion for building systems that are both technically robust and elegantly structured.</p>
+      <p>My journey started with curiosity about how apps <strong>talk to each other under the hood</strong>. That curiosity turned into expertise in Node.js, NestJS, and distributed systems design. I specialize in designing <strong>RESTful APIs, authentication flows, and high-performance databases</strong>.</p>
+      <p>I've worked with international clients on Freelancer.com, delivering secure backend solutions that scale. My code is clean. My systems are tested. My documentation is written like I'll be reading it at 2 AM — because sometimes, I am.</p>
+      <div class="about-badges">
+        <span class="badge">Clean Architecture</span>
+        <span class="badge">Security-Focused</span>
+        <span class="badge">API Design</span>
+        <span class="badge">Problem Solver</span>
+        <span class="badge">Open to Internships</span>
+      </div>
+    </div>
+    <div class="about-card fade-in">
+      <div class="about-card-row">
+        <span class="key">Name</span>
+        <span class="val">Hazem Mohamed</span>
+      </div>
+      <div class="about-card-row">
+        <span class="key">Role</span>
+        <span class="val">Backend Developer</span>
+      </div>
+      <div class="about-card-row">
+        <span class="key">Location</span>
+        <span class="val">Giza, Egypt</span>
+      </div>
+      <div class="about-card-row">
+        <span class="key">Education</span>
+        <span class="val">BSc Computer Science (3rd Year)</span>
+      </div>
+      <div class="about-card-row">
+        <span class="key">Primary Stack</span>
+        <span class="val">Node.js · NestJS · MongoDB</span>
+      </div>
+      <div class="about-card-row">
+        <span class="key">Status</span>
+        <span class="val" style="color:var(--accent)">● Open to opportunities</span>
+      </div>
+      <div class="about-card-row">
+        <span class="key">Email</span>
+        <span class="val">hazemmohamed112005@gmail.com</span>
+      </div>
+      <div class="about-card-row">
+        <span class="key">Phone</span>
+        <span class="val">+20 122 895 0635</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-tag">// 02 · Skills</span>
+    <h2 class="section-title">My Toolkit</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-card-icon">⚙</div>
+      <h3>Backend & Frameworks</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">NestJS</span>
+        <span class="skill-tag">Express.js</span>
+        <span class="skill-tag">JavaScript ES6+</span>
+        <span class="skill-tag">Node Core Modules</span>
+        <span class="skill-tag">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-icon">⬡</div>
+      <h3>Databases</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Mongoose</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Redis</span>
+        <span class="skill-tag">Caching</span>
+        <span class="skill-tag">Data Modeling</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-icon">🔐</div>
+      <h3>Auth & Security</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">JWT</span>
+        <span class="skill-tag">bcrypt</span>
+        <span class="skill-tag">OAuth 2.0</span>
+        <span class="skill-tag">Nodemailer</span>
+        <span class="skill-tag">OTP systems</span>
+        <span class="skill-tag">Role-Based Access</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-icon">◈</div>
+      <h3>Tools & DevOps</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Git & GitHub</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">Postman</span>
+        <span class="skill-tag">Linux CLI</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-icon">∑</div>
+      <h3>CS Fundamentals</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Algorithms & DSA</span>
+        <span class="skill-tag">Computer Architecture</span>
+        <span class="skill-tag">Networking Concepts</span>
+        <span class="skill-tag">OOP</span>
+        <span class="skill-tag">System Design</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-card-icon">✦</div>
+      <h3>Core Competencies</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Performance Optimization</span>
+        <span class="skill-tag">Clean Code</span>
+        <span class="skill-tag">Debugging</span>
+        <span class="skill-tag">API Documentation</span>
+        <span class="skill-tag">Problem Solving</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-tag">// 03 · Projects</span>
+    <h2 class="section-title">What I've Built</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT_01</div>
+      <h3>AuthGuard — Identity & Access Platform</h3>
+      <span class="project-role">Solo Developer · Full Backend</span>
+      <p>A production-ready authentication microservice with complete user lifecycle management — registration, login, email verification, OTP-based 2FA, and role-based access control. Designed as a plug-and-play auth layer for any application.</p>
+      <ul class="project-features">
+        <li>JWT access + refresh token rotation with secure blacklisting</li>
+        <li>Redis-backed OTP expiry with rate limiting to prevent abuse</li>
+        <li>Email verification workflows using Nodemailer templates</li>
+        <li>Granular RBAC with admin, moderator, and user roles</li>
+        <li>Comprehensive Swagger API documentation</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-pill">NestJS</span><span class="tech-pill">JWT</span>
+        <span class="tech-pill">MongoDB</span><span class="tech-pill">Redis</span>
+        <span class="tech-pill">Nodemailer</span><span class="tech-pill">bcrypt</span>
+        <span class="tech-pill">Swagger</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT_02</div>
+      <h3>MarketAPI — E-Commerce Backend Engine</h3>
+      <span class="project-role">Solo Developer · Full Backend</span>
+      <p>A scalable RESTful backend powering a full-featured e-commerce platform — from product catalog management to cart logic, order processing, and payment integration. Built with performance and extensibility at its core.</p>
+      <ul class="project-features">
+        <li>Product catalog with search, filtering, and pagination</li>
+        <li>Cart management with Redis session caching for speed</li>
+        <li>Order lifecycle management with status tracking</li>
+        <li>Stripe payment webhook integration</li>
+        <li>Image uploads with Cloudinary CDN integration</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-pill">Node.js</span><span class="tech-pill">Express.js</span>
+        <span class="tech-pill">MongoDB</span><span class="tech-pill">Mongoose</span>
+        <span class="tech-pill">Redis</span><span class="tech-pill">Stripe</span>
+        <span class="tech-pill">Cloudinary</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT_03</div>
+      <h3>TaskFlow — Real-Time Project Management API</h3>
+      <span class="project-role">Solo Developer · Full Backend</span>
+      <p>A collaborative project management backend supporting teams, boards, tasks, and real-time notifications. Designed to support remote team workflows with strong permission controls and live activity feeds.</p>
+      <ul class="project-features">
+        <li>Workspace and team hierarchy with invite system</li>
+        <li>Real-time notifications via WebSocket (Socket.io)</li>
+        <li>Kanban board logic with drag-and-drop state persistence</li>
+        <li>Activity audit logs per workspace and per user</li>
+        <li>Deadline tracking with automated email reminders</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-pill">NestJS</span><span class="tech-pill">Socket.io</span>
+        <span class="tech-pill">MongoDB</span><span class="tech-pill">Redis</span>
+        <span class="tech-pill">JWT</span><span class="tech-pill">Nodemailer</span>
+        <span class="tech-pill">Docker</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT_04</div>
+      <h3>LinkVault — URL Shortener & Analytics Service</h3>
+      <span class="project-role">Solo Developer · Full Backend</span>
+      <p>A high-performance URL shortening service with click analytics, expiring links, custom slugs, and a user dashboard. Built to handle high-throughput redirect traffic efficiently using aggressive Redis caching.</p>
+      <ul class="project-features">
+        <li>Custom short slugs with collision-safe nanoid generation</li>
+        <li>Redis cache layer serving redirects in under 5ms</li>
+        <li>Click analytics: geolocation, device, and referrer tracking</li>
+        <li>Expiry-based links with automated cleanup jobs</li>
+        <li>Per-user link dashboard with stats aggregation</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-pill">Node.js</span><span class="tech-pill">Express.js</span>
+        <span class="tech-pill">MongoDB</span><span class="tech-pill">Redis</span>
+        <span class="tech-pill">JWT</span><span class="tech-pill">nanoid</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">PROJECT_05</div>
+      <h3>ChatCore — Messaging Backend Service</h3>
+      <span class="project-role">Solo Developer · Full Backend</span>
+      <p>A backend service for private and group messaging with real-time delivery, read receipts, and persistent chat history. Engineered for low latency and reliability even under concurrent user load.</p>
+      <ul class="project-features">
+        <li>Private and group chat rooms with admin controls</li>
+        <li>Real-time message delivery with Socket.io event architecture</li>
+        <li>Message read/delivered status tracking</li>
+        <li>Media message support with Cloudinary upload pipeline</li>
+        <li>Paginated message history with efficient cursor-based queries</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-pill">NestJS</span><span class="tech-pill">Socket.io</span>
+        <span class="tech-pill">MongoDB</span><span class="tech-pill">Mongoose</span>
+        <span class="tech-pill">Redis</span><span class="tech-pill">JWT</span>
+        <span class="tech-pill">Cloudinary</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <span class="section-tag">// 04 · Experience</span>
+    <h2 class="section-title">My Journey</h2>
+  </div>
+
+  <div class="exp-item fade-in">
+    <div class="exp-meta">
+      <p class="exp-date">May 2025 – Present</p>
+      <p class="exp-company">Freelancer.com</p>
+    </div>
+    <div class="exp-body">
+      <h3>Freelance Backend Developer</h3>
+      <p class="exp-type">// Remote · Contract</p>
+      <ul>
+        <li>Designed and delivered secure RESTful APIs and authentication systems using NestJS for diverse international clients across multiple industries.</li>
+        <li>Implemented industry-standard password hashing and multi-step email verification workflows, ensuring OWASP compliance across all projects.</li>
+        <li>Optimized MongoDB schemas and query performance; integrated Redis caching layers to significantly reduce response times and database load.</li>
+        <li>Delivered complete end-to-end backend solutions from requirements gathering through deployment, maintaining high reliability and client satisfaction.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="edu-card fade-in">
+    <div>
+      <h3>Bachelor of Computer Science</h3>
+      <p>Modern Academy for Engineering & Technology · Cairo, Egypt</p>
+      <p style="font-size:0.82rem;color:var(--text3);margin-top:0.25rem">Focus: Web Development · Software Engineering · Algorithms · Digital Systems</p>
+    </div>
+    <span class="edu-tag">2023 – Present · 3rd Year</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header fade-in">
+      <span class="section-tag">// 05 · Contact</span>
+      <h2 class="section-title">Let's Build Something</h2>
+    </div>
+    <p class="fade-in">I'm actively looking for internship and junior developer roles. If you're building something ambitious and need a backend engineer who cares deeply about quality — I'd love to hear from you.</p>
+    <div class="contact-links fade-in">
+      <a href="mailto:hazemmohamed112005@gmail.com" class="contact-link">
+        <span class="icon">✉</span> hazemmohamed112005@gmail.com
+      </a>
+      <a href="tel:+201228950635" class="contact-link">
+        <span class="icon">◎</span> +20 122 895 0635
+      </a>
+      <a href="https://github.com/lapy112005-jpg/sarahaApp_online" class="contact-link" target="_blank">
+        <span class="icon">◈</span> Saraha app
+      </a>
+      <a href="https://www.linkedin.com/in/hazem-mohamed-872613302/" class="contact-link" target="_blank">
+        <span class="icon">⬡</span> LinkedIn
+      </a>
+    </div>
+    <a href="mailto:hazemmohamed112005@gmail.com" class="btn-primary fade-in">Send a Message →</a>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by Hazem Mohamed · hazemmohamed112005@gmail.com · Cairo, Egypt</p>
+  <p style="margin-top:0.5rem;opacity:0.5">// Backend Developer · Node.js · NestJS · MongoDB · Redis</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+      }
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
